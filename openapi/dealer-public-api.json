@@ -11306,7 +11306,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Notification identifier: `msg_` followed by 32 characters. The same on every retry and resend."
+            "description": "Notification identifier: `msg_` followed by 32 characters. The same on every retry and resend, and different for each endpoint."
           },
           {
             "name": "webhook-timestamp",
@@ -11374,7 +11374,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Notification identifier: `msg_` followed by 32 characters. The same on every retry and resend."
+            "description": "Notification identifier: `msg_` followed by 32 characters. The same on every retry and resend, and different for each endpoint."
           },
           {
             "name": "webhook-timestamp",
@@ -11442,7 +11442,7 @@
             "schema": {
               "type": "string"
             },
-            "description": "Notification identifier: `msg_` followed by 32 characters. The same on every retry and resend."
+            "description": "Notification identifier: `msg_` followed by 32 characters. The same on every retry and resend, and different for each endpoint."
           },
           {
             "name": "webhook-timestamp",
