@@ -1956,7 +1956,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription has no access.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -1966,7 +1966,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, the service is not enabled, or the key cannot read the company register.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3200,7 +3200,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`: The available credit is below the minimum needed to start a read.",
+            "description": "`insufficient_credit`, `subscription_inactive`: The available credit is below the minimum needed to start a read, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3210,7 +3210,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3240,7 +3240,7 @@
             }
           },
           "422": {
-            "description": "`invalid_file`: The file is missing, too large, has too many pages, or its type is not accepted.",
+            "description": "`invalid_file`: The file is missing, too large, has too many pages, its type is not accepted, or it is not a readable registration document.",
             "content": {
               "application/json": {
                 "schema": {
@@ -3427,8 +3427,28 @@
               }
             }
           },
+          "402": {
+            "description": "`subscription_inactive`: The subscription is not active.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlainError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlainError"
+                }
+              }
+            }
+          },
           "404": {
-            "description": "`request_not_found`: The id is unknown, belongs to another account, or has expired.",
+            "description": "`not_found`, `request_not_found`: The endpoint is not enabled (`not_found`), or the id is unknown, belongs to another account, or has expired (`request_not_found`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -4024,7 +4044,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`: Insufficient credits.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4034,7 +4054,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4044,7 +4064,7 @@
             }
           },
           "404": {
-            "description": "`not_found`, `no_data`: The service is not enabled, or the VIN is recognised but has no equipment linked.",
+            "description": "`not_found`, `no_data`: The service is not enabled (`not_found`), or the VIN is recognised but has no equipment linked (`no_data`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -4064,7 +4084,7 @@
             }
           },
           "422": {
-            "description": "`invalid_body`, `invalid_vin`, `invalid_catalog`, `invalid_version_code`, `invalid_year`, `invalid_month`, `missing_fields`: Invalid body, a conditional field is missing, or `version_code` is not valid for the VIN.",
+            "description": "`invalid_body`, `invalid_vin`, `invalid_catalog`, `invalid_version_code`, `invalid_year`, `invalid_month`, `missing_fields`, `two_wheeler_not_supported`: Invalid body, VIN, `catalog`, `version_code`, year or month; a conditional field is missing; `version_code` is not valid for the VIN or the catalog; or the VIN belongs to a two-wheeler.",
             "content": {
               "application/json": {
                 "schema": {
@@ -4360,6 +4380,26 @@
           },
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlainError"
+                }
+              }
+            }
+          },
+          "402": {
+            "description": "`subscription_inactive`: The subscription is not active.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlainError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7245,7 +7285,7 @@
             }
           },
           "402": {
-            "description": "`subscription_inactive`: The subscription has no access.",
+            "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7255,7 +7295,7 @@
             }
           },
           "403": {
-            "description": "`account_inactive`, `plan_not_allowed`: The key cannot access this account.",
+            "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7490,7 +7530,7 @@
             }
           },
           "402": {
-            "description": "`subscription_inactive`: The subscription has no access.",
+            "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7500,7 +7540,7 @@
             }
           },
           "403": {
-            "description": "`account_inactive`, `plan_not_allowed`: The key cannot access this account.",
+            "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7835,7 +7875,7 @@
             }
           },
           "402": {
-            "description": "`subscription_inactive`: The subscription has no access.",
+            "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7845,7 +7885,7 @@
             }
           },
           "403": {
-            "description": "`account_inactive`, `plan_not_allowed`: The key cannot access this account.",
+            "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7855,7 +7895,7 @@
             }
           },
           "404": {
-            "description": "`offer_not_found`: The offer does not exist or is not active.",
+            "description": "`not_found`, `offer_not_found`: The endpoint is not enabled (`not_found`), or the offer does not exist or is not active (`offer_not_found`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -7970,7 +8010,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`: Insufficient credits.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -7980,7 +8020,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8010,7 +8050,7 @@
             }
           },
           "422": {
-            "description": "`invalid_body`, `invalid_vin`, `invalid_brand`, `brand_not_supported`: The body is malformed, the VIN is invalid, or the brand is not covered.",
+            "description": "`invalid_body`, `invalid_vin`, `invalid_brand`, `brand_not_supported`: The body is malformed, the VIN or brand is invalid, or the brand is not covered.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8347,8 +8387,28 @@
               }
             }
           },
+          "402": {
+            "description": "`subscription_inactive`: The subscription is not active.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlainError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlainError"
+                }
+              }
+            }
+          },
           "404": {
-            "description": "`request_not_found`: The id is unknown, not a valid identifier, belongs to another account, or has expired.",
+            "description": "`request_not_found`: The id is unknown, belongs to another account, or has expired.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8629,7 +8689,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription has no access.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8639,7 +8699,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8659,7 +8719,7 @@
             }
           },
           "422": {
-            "description": "`invalid_version_code`, `invalid_year`, `invalid_mileage`, `validation_error`: `code`, `year` or `km` invalid or missing.",
+            "description": "`invalid_version_code`, `invalid_year`, `invalid_mileage`, `validation_error`: `code`, `year` or `km` is invalid or missing, or `catalog` is not a supported value (`validation_error`).",
             "content": {
               "application/json": {
                 "schema": {
@@ -8888,7 +8948,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription has no access.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8898,7 +8958,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -8928,7 +8988,7 @@
             }
           },
           "422": {
-            "description": "`validation_error`, `invalid_version_code`: The body fails validation, or the code is invalid. For body validation, `detail` is a list of `{loc, msg, type}` objects.",
+            "description": "`invalid_version_code`, `validation_error`: The code is invalid (`invalid_version_code`), or the body fails validation (`validation_error`): `detail` is then a list of `{loc, msg, type}` objects.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9084,7 +9144,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription has no access.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9094,7 +9154,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9159,7 +9219,7 @@
             }
           },
           "502": {
-            "description": "`service_unavailable`: The data source is unavailable, or the service is off.",
+            "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9169,7 +9229,7 @@
             }
           },
           "503": {
-            "description": "`service_unavailable`: The data source is unavailable, or the service is off.",
+            "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9330,7 +9390,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription has no access.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9340,7 +9400,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9526,7 +9586,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription has no access.",
+            "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9536,7 +9596,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9661,7 +9721,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`: Insufficient credits.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9671,7 +9731,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9886,7 +9946,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription has no access.",
+            "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9896,7 +9956,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
               "application/json": {
                 "schema": {
@@ -9906,7 +9966,7 @@
             }
           },
           "404": {
-            "description": "`request_not_found`: The id is unknown, not a valid identifier, belongs to another account, or has expired.",
+            "description": "`request_not_found`: The id is unknown, belongs to another account, or has expired.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10149,7 +10209,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription has no access.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10159,7 +10219,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, the service is not enabled for the account, or the request cannot be completed for this key.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10179,7 +10239,7 @@
             }
           },
           "422": {
-            "description": "`invalid_plate`, `invalid_catalog`, `catalog_unresolved`, `two_wheeler_not_supported`: Plate format invalid, `catalog` invalid, the vehicle family cannot be determined, or the plate belongs to a two-wheeler and `catalog` is `auto`.",
+            "description": "`invalid_plate`, `validation_error`, `catalog_unresolved`, `two_wheeler_not_supported`: Plate format invalid, `catalog` invalid (`validation_error`), the vehicle family cannot be determined, or the plate belongs to a two-wheeler and `catalog` is `auto`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10457,7 +10517,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription has no access.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10467,7 +10527,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, the service is not enabled for the account, or the request cannot be completed for this key.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10487,7 +10547,7 @@
             }
           },
           "422": {
-            "description": "`invalid_vin`, `invalid_catalog`, `catalog_unresolved`, `two_wheeler_not_supported`: VIN format invalid, `catalog` invalid, the vehicle family cannot be determined, or the vehicle is a two-wheeler and `catalog` is `auto`.",
+            "description": "`invalid_vin`, `validation_error`, `catalog_unresolved`, `two_wheeler_not_supported`: VIN format invalid, `catalog` invalid (`validation_error`), the vehicle family cannot be determined, or the vehicle is a two-wheeler and `catalog` is `auto`.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10643,7 +10703,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription has no access.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10653,7 +10713,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, the service is not enabled for the account, or the request cannot be completed for this key.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10819,7 +10879,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription has no access.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -10829,7 +10889,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, the service is not enabled for the account, or the request cannot be completed for this key.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11033,7 +11093,7 @@
             }
           },
           "402": {
-            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription has no access.",
+            "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11043,7 +11103,7 @@
             }
           },
           "403": {
-            "description": "`read_only_key`, `plan_not_allowed`, `service_not_enabled`: Read-only key, a plan without lookups, or the service is not enabled for the account.",
+            "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, the service is not enabled for the account, or the request cannot be completed for this key.",
             "content": {
               "application/json": {
                 "schema": {
@@ -11063,7 +11123,7 @@
             }
           },
           "422": {
-            "description": "`invalid_plate`, `invalid_tax_code`, `invalid_body`: Plate or `tax_code` invalid, or the body is not a JSON object. The body is limited to 4096 bytes.",
+            "description": "`invalid_body`, `invalid_plate`, `invalid_tax_code`: The body is not a JSON object, the plate or `tax_code` is invalid. The body is limited to 4096 bytes.",
             "content": {
               "application/json": {
                 "schema": {
