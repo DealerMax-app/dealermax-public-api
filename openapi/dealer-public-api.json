@@ -6654,7 +6654,7 @@
                               "boolean",
                               "null"
                             ],
-                            "description": "Whether the image was generated or returned as the original photo. `null` until the image is ready."
+                            "description": "`true` when the image was generated. `false` when no generated version passed the quality check and the image is the original photo; it is charged like a generated image. `null` until the image is ready."
                           },
                           "error": {
                             "type": [
@@ -7865,7 +7865,7 @@
                   },
                   "brand": {
                     "type": "string",
-                    "description": "Brand name, up to 64 characters. A brand without schedule coverage returns `422`."
+                    "description": "Brand name, up to 64 characters, from the [supported brands](https://developers.dealermax.app/api/service-schedule#brands). Case-insensitive. Any other brand returns `422` with `brand_not_supported`."
                   }
                 },
                 "required": [
