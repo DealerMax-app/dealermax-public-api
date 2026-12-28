@@ -1,23 +1,17 @@
 # Contributing
 
-This repository is the open, canonical home of the **DealerMAX Public API**
-specification and examples. The API itself is operated by DealerMAX; the
-`openapi/dealer-public-api.json` spec is generated from the production service
-and mirrors the live contract.
+This repository holds the OpenAPI description and the examples of the DealerMAX API. The API is operated by DealerMAX. The specification follows the reference at https://developers.dealermax.app/api and covers the same endpoints.
 
-## Good contributions
+## Accepted changes
 
-- Fixes to example code (cURL, Node, Python) and documentation.
-- New examples in additional languages that follow the backend-first, key-stays-server pattern.
-- Typo and clarity fixes in this README and the examples.
+- Corrections to the examples (cURL, Node.js, Python) and to the documentation.
+- Examples in other languages that keep the key on the server.
+- Corrections to descriptions, parameters and schemas in the OpenAPI file, when they differ from the behaviour of the API. Include a request and response that show the difference, with values you invented.
 
-## Please note
+## Rules
 
-- The OpenAPI file is **generated** from production. Open an issue describing a
-  contract problem rather than editing the spec by hand — we regenerate it from source.
-- For questions about access, keys, or rate limits, see
-  [developers.dealermax.app](https://developers.dealermax.app) or email **support@dealermax.app**.
-- Never include a real API key in an issue, PR, or example.
+- The OpenAPI file must stay valid OpenAPI 3.1 and list the same methods and paths as the API reference.
+- Never include a real API key, plate, VIN or personal data in an issue, a pull request or an example.
+- Questions about access, keys and limits: https://developers.dealermax.app or support@dealermax.app.
 
-By contributing you agree your contribution is licensed under the repository's
-[MIT license](LICENSE).
+By contributing you agree that your contribution is released under the repository's [MIT license](LICENSE).

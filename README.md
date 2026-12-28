@@ -2,101 +2,87 @@
 
 <img src="assets/wordmark.png" alt="DealerMAX.app" width="280">
 
-# DealerMAX Public API
+# DealerMAX API
 
-**Read-only REST access to a dealer's own vehicle inventory, long-term rental (NLT) offers, and DealerMAX-generated content.**
+OpenAPI 3.1 specification and examples for the DealerMAX REST API.
 
 [![Docs](https://img.shields.io/badge/docs-developers.dealermax.app-FDB825)](https://developers.dealermax.app)
 [![OpenAPI](https://img.shields.io/badge/OpenAPI-3.1.0-3fb950)](openapi/dealer-public-api.json)
 [![License: MIT](https://img.shields.io/badge/spec%20%26%20examples-MIT-blue)](LICENSE)
-[![Status](https://img.shields.io/badge/status-stable%20v1-3fb950)](https://developers.dealermax.app/rate-limits)
 
-[Full documentation](https://developers.dealermax.app) · [Quickstart](https://developers.dealermax.app/quickstart) · [Error reference](https://developers.dealermax.app/errors) · [Service status](https://status.dealermax.app)
+[Documentation](https://developers.dealermax.app) · [Quickstart](https://developers.dealermax.app/quickstart) · [API reference](https://developers.dealermax.app/api) · [Errors](https://developers.dealermax.app/errors) · [Status](https://status.dealermax.app)
 
 </div>
 
 ---
 
-## What this is
+## Contents
 
-The **Dealer Public API** lets a DealerMAX dealer connect a custom frontend, a backend, a BFF, or a sync job to its own dealer-ready data:
+| Path | Description |
+|---|---|
+| [`openapi/dealer-public-api.json`](openapi/dealer-public-api.json) | OpenAPI 3.1 description of every endpoint in the [API reference](https://developers.dealermax.app/api), including the webhook notifications. |
+| [`examples/`](examples/) | Runnable cURL, Node.js and Python examples. |
 
-- **Used vehicles for sale** — `REWIND`
-- **Used vehicles for rent, no scoring** — `NOS`
-- **Long-term rental offers** — `NLT`
-- **DealerMAX-generated content** — FAQ, news, glossary, guides, videos, podcasts
+The API gives a server-side program access to the data and the services of one dealership account: inventory and published content, the technical catalog, vehicle lookups, valuation, rental calculations, document reading and studio images. Endpoints that read data from external sources, or generate images, are billed in credits. The developer portal is the reference for each endpoint.
 
-It is **read-only by design** and **backend-first**: one API key maps to one dealer, and the key must never ship in browser code. The contract exposes already-rendered, frontend-ready resources only — no technical catalogs, no cascade lookups, no internal identifiers.
+## Base URL
 
-This repository holds the **canonical OpenAPI specification** and **runnable examples**. It is the open companion to the developer portal at **[developers.dealermax.app](https://developers.dealermax.app)**.
-
-## The three surfaces of the DealerMAX platform
-
-| Surface | What it is | Auth | Where |
-|---|---|---|---|
-| **Dealer Public API** *(this repo)* | One dealer's own inventory + content, read-only | API key (`X-Api-Key`) | `catalog.dealermax.app` |
-| **MCP Server** | Keyless, network-wide search for AI agents | None (public) | [dealermax-mcp](https://github.com/DealerMax-app/dealermax-mcp) · [docs](https://developers.dealermax.app/mcp) |
-| **PartnerMAX Enterprise** | Multi-dealer, write-side workflows for approved partners | Partner key (`pmx_…`) | [partnermax-python](https://github.com/DealerMax-app/partnermax-python) · [partnermax-node](https://github.com/DealerMax-app/partnermax-node) |
-
-> Write operations live behind **PartnerMAX Enterprise**. The Dealer Public API never writes.
-
-## Quickstart
-
-1. **Get a dealer API key** — generate or regenerate it inside DealerMAX (*Settings → Public API*) and store it as a **backend secret**.
-2. **Call the inventory API** server-side with the `X-Api-Key` header.
-3. **Fetch dealer content** for guides, glossary, FAQ, news, videos, podcasts, and search.
-4. **Proxy through your backend** — expose only your own BFF route to browsers; never expose the key client-side.
-
-```bash
-# List used vehicles for sale (REWIND)
-curl "https://catalog.dealermax.app/dealer/REWIND/listing?page=1&page_size=20" \
-  -H "X-Api-Key: $DEALERMAX_API_KEY"
+```text
+https://api.dealermax.app
 ```
 
-```bash
-# Long-term rental offers (NLT) — Bearer is also accepted
-curl "https://catalog.dealermax.app/dealer/NLT/listing?page=1&page_size=20" \
-  -H "Authorization: Bearer $DEALERMAX_API_KEY"
-```
-
-```bash
-# Search dealer content
-curl "https://catalog.dealermax.app/dealer/content/guides/listing?q=garanzia&page_size=10" \
-  -H "X-Api-Key: $DEALERMAX_API_KEY"
-```
-
-More in [`examples/`](examples/): a Node/Express BFF proxy, a Python `httpx` client, and copy-paste cURL.
+All endpoints are served from this host. Paths start with `/dealer`.
 
 ## Authentication
 
-| Aspect | Detail |
-|---|---|
-| Header | `X-Api-Key: <key>` (preferred) or `Authorization: Bearer <key>` |
-| Issuance | From DealerMAX dashboard; shown **once** on create/regenerate |
-| Scope | One key → one dealer's own data |
-| Where it runs | **Server-side only** — never in browsers or client bundles |
-| Invalid / expired / revoked | `401` with a Problem Details body (see below) |
+Send an API key in the `X-Api-Key` header, or as `Authorization: Bearer`. Keys start with `dmx_` and belong to one dealership account. Keys are created in DealerMAX X, under **Settings > Developers**, and the full value is shown once. Send keys from server-side code only.
 
-## Endpoints
+There are two key types: read only, and read and lookups. A read-only key is refused with `403` on the endpoints that require lookups. See [Authentication](https://developers.dealermax.app/authentication).
 
-| Method | Path | Purpose |
-|---|---|---|
-| `GET` | `/dealer/{service}/listing` | List inventory — `service` ∈ `REWIND` \| `NOS` \| `NLT` |
-| `GET` | `/dealer/{service}/details` | One vehicle (`id_auto`) or offer (`id_offerta`) |
-| `GET` | `/dealer/content/hub` | Homepage/footer content summary |
-| `GET` | `/dealer/content/search` | Light cross-content text search |
-| `GET` | `/dealer/content/{type}/listing` | List content — `type` ∈ `faq` \| `news` \| `glossary` \| `guides` \| `videos` \| `podcasts` |
-| `GET` | `/dealer/content/{type}/details` | One content item by `slug` |
-
-Full request/response schemas: [`openapi/dealer-public-api.json`](openapi/dealer-public-api.json) · rendered at [developers.dealermax.app/api](https://developers.dealermax.app/api).
-
-## Error handling — RFC 7807
-
-Every error is `application/problem+json` with a **dereferenceable** `type` URL, a stable `code`, and a `request_id` for support.
+## First request
 
 ```bash
-curl -i "https://catalog.dealermax.app/dealer/REWIND/listing"   # no key
+export DEALERMAX_API_KEY="dmx_..."
+
+curl "https://api.dealermax.app/dealer/v1/pricing" \
+  -H "X-Api-Key: $DEALERMAX_API_KEY"
 ```
+
+A `200` response confirms that the key is valid. Vehicles for sale:
+
+```bash
+curl "https://api.dealermax.app/dealer/REWIND/listing?page_size=20" \
+  -H "X-Api-Key: $DEALERMAX_API_KEY"
+```
+
+## Resources
+
+| Resource | Endpoints | Reference |
+|---|---|---|
+| Inventory | Vehicles for sale (`REWIND`), used vehicles for no-scoring rental (`NOS`, *noleggio no scoring*), long-term rental offers (`NLT`), quality programs. | [Inventory](https://developers.dealermax.app/api/inventory) |
+| Content | News, FAQ, videos, podcasts, search. | [Content](https://developers.dealermax.app/api/content) |
+| Vehicle lookups | Plate, VIN, ownership transfers, last inspection, registry check. | [Vehicle lookups](https://developers.dealermax.app/api/vehicle-lookups) |
+| Vehicle history | Vehicle history report, service records, supported brands. | [Vehicle history](https://developers.dealermax.app/api/vehicle-history) |
+| Service schedule | Manufacturer maintenance schedule for a VIN. Asynchronous. | [Service schedule](https://developers.dealermax.app/api/service-schedule) |
+| Factory equipment | Factory-fitted equipment for a VIN. | [Factory equipment](https://developers.dealermax.app/api/factory-equipment) |
+| Documents | Registration document reading. Asynchronous. | [Documents](https://developers.dealermax.app/api/documents) |
+| Company | Business register data from a VAT number. | [Company](https://developers.dealermax.app/api/company) |
+| Valuation | Market quotes and valuations. | [Valuation](https://developers.dealermax.app/api/valuation) |
+| Rental | Long-term rental quotes and offer sheets. | [Rental](https://developers.dealermax.app/api/rental) |
+| Catalog | Brands, models, trims and technical sheets. | [Catalog](https://developers.dealermax.app/api/catalog) |
+| Photos | Studio images generated from vehicle photographs. Asynchronous. | [Photos](https://developers.dealermax.app/api/photos) |
+| Pricing | The credit price list. | [Pricing](https://developers.dealermax.app/api/pricing) |
+| Webhooks | Signed notifications for asynchronous requests. | [Webhooks](https://developers.dealermax.app/webhooks) |
+
+Billing modes and prices: [Credits](https://developers.dealermax.app/credits).
+
+## Asynchronous requests and webhooks
+
+Some endpoints answer `202` with an `id` and a `result_url`, and complete in the background. Retrieve the result with `GET {result_url}`, or register a webhook endpoint to receive `request.ready` and `request.failed` notifications. Notifications follow the Standard Webhooks signature scheme: [Async requests](https://developers.dealermax.app/async-requests), [Webhooks](https://developers.dealermax.app/webhooks), [Signature verification](https://developers.dealermax.app/webhooks/signatures). The examples include a signature verifier in Python and Node.js, tested with the public test vector.
+
+## Errors
+
+Inventory, content and catalog endpoints return `application/problem+json`:
 
 ```json
 {
@@ -109,25 +95,26 @@ curl -i "https://catalog.dealermax.app/dealer/REWIND/listing"   # no key
 }
 ```
 
-Open any `type` URL for the human-readable cause and fix. Full catalog: [developers.dealermax.app/errors](https://developers.dealermax.app/errors).
+All other endpoints return `{"detail": "..."}`. Branch on the HTTP status code, and on `code` where present. See [Errors](https://developers.dealermax.app/errors).
 
 ## Rate limits
 
-`60 requests / minute` per API key (IP fallback). The bucket hashes the key — the raw key is never stored. Need more for an aggregator integration? Write to **support@dealermax.app**. Details: [developers.dealermax.app/rate-limits](https://developers.dealermax.app/rate-limits).
+Limits are per key or per account, depending on the endpoint family, and are counted over one minute. A request over a limit returns `429` with a `Retry-After` header. The values are in [Rate limits](https://developers.dealermax.app/rate-limits).
 
-## Versioning & stability
+## Versions
 
-`v1` is stable. Additive changes (new fields, new content types) ship without a version bump; breaking changes get a new major and advance notice on [developers.dealermax.app/changelog](https://developers.dealermax.app/changelog).
+The specification is versioned in `info.version`. Changes to the API are listed in the [changelog](https://developers.dealermax.app/changelog), also available as an Atom feed.
 
-## License & attribution
+## MCP server
 
-- **Specification and examples in this repo:** [MIT](LICENSE).
-- **Content returned by the API** (guides, glossary, FAQ, news): **CC-BY-4.0** — reuse with attribution to DealerMAX.
+A separate, keyless MCP server exposes public search tools to AI agents: [documentation](https://developers.dealermax.app/mcp), [source](https://github.com/DealerMax-app/dealermax-mcp). It does not use the API key of a dealership.
+
+## License
+
+The specification and the examples in this repository are released under the [MIT license](LICENSE). The licence of the content returned by the API is stated in the same file.
 
 ## Links
 
-- 📚 Developer portal — https://developers.dealermax.app
-- 🤖 MCP server — [repo](https://github.com/DealerMax-app/dealermax-mcp) · [docs](https://developers.dealermax.app/mcp)
-- 📦 PartnerMAX SDKs — [Python](https://github.com/DealerMax-app/partnermax-python) · [Node](https://github.com/DealerMax-app/partnermax-node)
-- 🟢 Service status — https://status.dealermax.app
-- ✉️ Support — support@dealermax.app
+- Developer portal: https://developers.dealermax.app
+- Service status: https://status.dealermax.app
+- Support: support@dealermax.app

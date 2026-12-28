@@ -1,21 +1,19 @@
-# Security Policy
+# Security policy
 
 ## Reporting a vulnerability
 
-Email **security@dealermax.app** with a description, reproduction steps, and impact.
-Please do not open public issues for security reports. We acknowledge reports as
-quickly as we can and will keep you updated on remediation.
+Send reports to **security@dealermax.app** with the affected host, steps to reproduce and the impact. Do not open public issues for security reports, and do not include API keys in plaintext. Acknowledgement within 5 business days; disclosure is coordinated, for up to 90 days. The policy and its scope are in [Security](https://developers.dealermax.app/security).
 
-## API key handling
+## API keys
 
-The Dealer Public API key authenticates **one dealer** and grants read access to
-that dealer's data. Treat it as a server-side secret:
+A key belongs to one dealership account and authenticates every request made with it. Treat it as a secret:
 
-- Store it in a backend secret manager or environment variable — **never** in
-  browser code, mobile bundles, or committed source.
-- Call the API only from your server, BFF, or a trusted job. Proxy responses to
-  the client; never proxy the key.
-- Rotate it from *Settings → Public API* in DealerMAX. A regenerated key invalidates
-  the previous one immediately.
+- Store it in a secret manager or an environment variable. Keep it out of browser code, mobile bundles and repositories.
+- Call the API from server-side code. Do not forward the key to a client.
+- A key can have an expiry and can be deleted at any time in DealerMAX X, under **Settings > Developers**. A deleted key returns `401`.
 
-If a key is exposed, regenerate it from the dashboard right away.
+If a key is exposed, delete it and create a new one.
+
+## Webhooks
+
+Verify the signature and the timestamp of every notification before processing it. See [Signature verification](https://developers.dealermax.app/webhooks/signatures).
