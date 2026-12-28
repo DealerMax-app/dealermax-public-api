@@ -4628,7 +4628,7 @@
                       "$ref": "#/components/schemas/ProblemDetails"
                     },
                     {
-                      "$ref": "#/components/schemas/PlainError"
+                      "$ref": "#/components/schemas/RoutingError"
                     }
                   ]
                 }
@@ -4640,7 +4640,7 @@
                       "$ref": "#/components/schemas/ProblemDetails"
                     },
                     {
-                      "$ref": "#/components/schemas/PlainError"
+                      "$ref": "#/components/schemas/RoutingError"
                     }
                   ]
                 }
@@ -4867,7 +4867,7 @@
                       "$ref": "#/components/schemas/ProblemDetails"
                     },
                     {
-                      "$ref": "#/components/schemas/PlainError"
+                      "$ref": "#/components/schemas/RoutingError"
                     }
                   ]
                 }
@@ -4879,7 +4879,7 @@
                       "$ref": "#/components/schemas/ProblemDetails"
                     },
                     {
-                      "$ref": "#/components/schemas/PlainError"
+                      "$ref": "#/components/schemas/RoutingError"
                     }
                   ]
                 }
@@ -5238,7 +5238,7 @@
                       "$ref": "#/components/schemas/ProblemDetails"
                     },
                     {
-                      "$ref": "#/components/schemas/PlainError"
+                      "$ref": "#/components/schemas/RoutingError"
                     }
                   ]
                 }
@@ -5250,7 +5250,7 @@
                       "$ref": "#/components/schemas/ProblemDetails"
                     },
                     {
-                      "$ref": "#/components/schemas/PlainError"
+                      "$ref": "#/components/schemas/RoutingError"
                     }
                   ]
                 }
@@ -11565,6 +11565,22 @@
               }
             ],
             "description": "Description in English of this occurrence: a string, or an object with `code` and `message` for refused rental quotes."
+          }
+        }
+      },
+      "RoutingError": {
+        "type": "object",
+        "description": "Error returned when the `service` segment of an inventory path is not supported. It has no `code`.",
+        "required": [
+          "detail"
+        ],
+        "properties": {
+          "detail": {
+            "type": "string",
+            "enum": [
+              "Not Found"
+            ],
+            "description": "Always `Not Found`."
           }
         }
       },
