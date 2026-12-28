@@ -11585,9 +11585,16 @@
           },
           "available": {
             "type": "array",
-            "description": "Valid combinations or categories, when relevant.",
+            "description": "Valid values, when relevant: term and yearly mileage combinations (objects) or replacement car categories (strings).",
             "items": {
-              "type": "object"
+              "oneOf": [
+                {
+                  "type": "object"
+                },
+                {
+                  "type": "string"
+                }
+              ]
             }
           }
         }
