@@ -4,7 +4,7 @@
     "title": "DealerMAX API",
     "version": "1.0.0",
     "summary": "REST API for a dealership account: inventory, content, technical catalog, vehicle lookups, valuation, rental, documents and photos.",
-    "description": "REST API for the data of a dealership account on DealerMAX.\n\nAll endpoints are served from `https://api.dealermax.app`. Requests are authenticated with an API key created in DealerMAX X, under Settings > Developers. Every error carries a stable `code`. Inventory, content and catalog endpoints return `application/problem+json` errors; all other endpoints return `application/json` with `code` and `detail`. Requests that complete in the background answer `202` and are retrieved with a `GET` or through a webhook.\n\nRate limits, billing and the full guides are in the developer portal: https://developers.dealermax.app. The reference there and this document describe the same contract.",
+    "description": "REST API for the data of a dealership account on DealerMAX.\n\nAll endpoints are served from `https://api.dealermax.app`. Requests are authenticated with an API key created in DealerMAX X, under Settings > Developers. Every error is a `application/problem+json` document with `type`, `title`, `status`, `code` and `detail`; branch on `code`. Requests that complete in the background answer `202` and are retrieved with a `GET` or through a webhook.\n\nRate limits, billing and the full guides are in the developer portal: https://developers.dealermax.app. The reference there and this document describe the same contract.",
     "contact": {
       "name": "DealerMAX Support",
       "email": "support@dealermax.app",
@@ -1948,9 +1948,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -1958,9 +1958,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -1968,9 +1968,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, the service is not enabled, or the key cannot read the company register.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -1978,9 +1978,9 @@
           "404": {
             "description": "`not_found`: The endpoint is not enabled.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -1988,16 +1988,9 @@
           "422": {
             "description": "`invalid_vat_number`, `invalid_body`: `vat_number` is missing, malformed, fails the check digit, or the body has other fields.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -2005,9 +1998,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -2023,9 +2016,9 @@
           "503": {
             "description": "`service_unavailable`: The register is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -3145,7 +3138,7 @@
                   "file": {
                     "type": "string",
                     "format": "binary",
-                    "description": "JPEG, PNG or WebP image, or a PDF of up to 6 pages. Maximum 10 MB. HEIC is not accepted."
+                    "description": "JPEG, PNG, WebP, HEIC or HEIF image, or a PDF of up to 6 pages. Maximum 10 MB and 50 million pixels."
                   }
                 },
                 "required": [
@@ -3192,9 +3185,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -3202,9 +3195,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: The available credit is below the minimum needed to start a read, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -3212,9 +3205,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -3222,9 +3215,9 @@
           "404": {
             "description": "`not_found`: The endpoint is not enabled.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -3232,26 +3225,19 @@
           "409": {
             "description": "`request_in_progress`: The same file is already being read.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
           },
           "422": {
-            "description": "`invalid_file`: The file is missing, too large, has too many pages, its type is not accepted, or it is not a readable registration document.",
+            "description": "`invalid_file`: The file is missing, too large, has too many pages, its type is not accepted, its dimensions are over 50 million pixels, or it is not a readable registration document.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -3259,9 +3245,9 @@
           "429": {
             "description": "`rate_limited`: More than 20 requests in 10 minutes for the account, or the shared lookup limit is exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -3277,9 +3263,9 @@
           "503": {
             "description": "`service_unavailable`: The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -3420,9 +3406,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -3430,9 +3416,9 @@
           "402": {
             "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -3440,9 +3426,9 @@
           "403": {
             "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -3450,9 +3436,9 @@
           "404": {
             "description": "`not_found`, `request_not_found`: The endpoint is not enabled (`not_found`), or the id is unknown, belongs to another account, or has expired (`request_not_found`).",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4036,9 +4022,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4046,9 +4032,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4056,9 +4042,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4066,9 +4052,9 @@
           "404": {
             "description": "`not_found`, `no_data`: The service is not enabled (`not_found`), or the VIN is recognised but has no equipment linked (`no_data`).",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4076,9 +4062,9 @@
           "409": {
             "description": "`request_in_progress`: A request for this VIN is already in progress.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4086,16 +4072,9 @@
           "422": {
             "description": "`invalid_body`, `invalid_vin`, `invalid_catalog`, `invalid_version_code`, `invalid_year`, `invalid_month`, `missing_fields`, `two_wheeler_not_supported`: Invalid body, VIN, `catalog`, `version_code`, year or month; a conditional field is missing; `version_code` is not valid for the VIN or the catalog; or the VIN belongs to a two-wheeler.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4103,9 +4082,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -4121,9 +4100,9 @@
           "502": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4131,9 +4110,9 @@
           "503": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4381,9 +4360,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4391,9 +4370,9 @@
           "402": {
             "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4401,9 +4380,9 @@
           "403": {
             "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4411,9 +4390,9 @@
           "404": {
             "description": "`request_not_found`: The id is unknown, belongs to another account, or has expired.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4619,30 +4598,11 @@
             }
           },
           "404": {
-            "description": "none: `service` is not `REWIND`, `NOS` or `NLT` in upper or lower case. The body is `{\"detail\": \"Not Found\"}`. `content_not_found`: `catalog_type` is `vind` or `moto` and that catalog is not available. `dealer_not_found`: `NLT`: the key's account has no public dealership profile.",
+            "description": "`not_found`: `service` is not `REWIND`, `NOS` or `NLT` in upper or lower case. `content_not_found`: `catalog_type` is `vind` or `moto` and that catalog is not available. `dealer_not_found`: `NLT`: the key's account has no public dealership profile.",
             "content": {
               "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/ProblemDetails"
-                    },
-                    {
-                      "$ref": "#/components/schemas/RoutingError"
-                    }
-                  ]
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/ProblemDetails"
-                    },
-                    {
-                      "$ref": "#/components/schemas/RoutingError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -4858,30 +4818,11 @@
             }
           },
           "404": {
-            "description": "none: `service` is not `REWIND`, `NOS` or `NLT` in upper or lower case. The body is `{\"detail\": \"Not Found\"}`. `vehicle_not_found`: No vehicle with this `id_auto` in the dealership inventory. `offer_not_found`: No `NLT` offer with this `id_offerta`. `dealer_not_found`: The key's account has no public dealership profile.",
+            "description": "`not_found`: `service` is not `REWIND`, `NOS` or `NLT` in upper or lower case. `vehicle_not_found`: No vehicle with this `id_auto` in the dealership inventory. `offer_not_found`: No `NLT` offer with this `id_offerta`. `dealer_not_found`: The key's account has no public dealership profile.",
             "content": {
               "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/ProblemDetails"
-                    },
-                    {
-                      "$ref": "#/components/schemas/RoutingError"
-                    }
-                  ]
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/ProblemDetails"
-                    },
-                    {
-                      "$ref": "#/components/schemas/RoutingError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5229,30 +5170,11 @@
             }
           },
           "404": {
-            "description": "none: `service` is not `REWIND`, `NOS` or `NLT` in upper or lower case. The body is `{\"detail\": \"Not Found\"}`.",
+            "description": "`not_found`: `service` is not `REWIND`, `NOS` or `NLT` in upper or lower case.",
             "content": {
               "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/ProblemDetails"
-                    },
-                    {
-                      "$ref": "#/components/schemas/RoutingError"
-                    }
-                  ]
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/ProblemDetails"
-                    },
-                    {
-                      "$ref": "#/components/schemas/RoutingError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5372,9 +5294,9 @@
           "402": {
             "description": "Credits are not enough to confirm the quote.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5382,9 +5304,9 @@
           "403": {
             "description": "The service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5392,9 +5314,9 @@
           "404": {
             "description": "The resource does not exist or belongs to another account. `image_not_found` also applies to failed images.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5402,9 +5324,9 @@
           "409": {
             "description": "The request was confirmed, or is confirmed with a different quote. The quote expired, was already used, is unknown, or the price changed. The model is not available. The image is not generated yet.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5412,9 +5334,9 @@
           "410": {
             "description": "The resource has expired.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5422,9 +5344,9 @@
           "413": {
             "description": "The file exceeds 20 MiB or 40 million pixels.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5432,9 +5354,9 @@
           "415": {
             "description": "The file type is not accepted.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5442,9 +5364,9 @@
           "422": {
             "description": "The request is invalid. `photo_limit` applies beyond 70 photos.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5452,9 +5374,9 @@
           "429": {
             "description": "Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -5470,9 +5392,9 @@
           "503": {
             "description": "The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5572,9 +5494,9 @@
           "402": {
             "description": "Credits are not enough to confirm the quote.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5582,9 +5504,9 @@
           "403": {
             "description": "The service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5592,9 +5514,9 @@
           "404": {
             "description": "The resource does not exist or belongs to another account. `image_not_found` also applies to failed images.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5602,9 +5524,9 @@
           "409": {
             "description": "The request was confirmed, or is confirmed with a different quote. The quote expired, was already used, is unknown, or the price changed. The model is not available. The image is not generated yet.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5612,9 +5534,9 @@
           "410": {
             "description": "The resource has expired.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5622,9 +5544,9 @@
           "413": {
             "description": "The file exceeds 20 MiB or 40 million pixels.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5632,9 +5554,9 @@
           "415": {
             "description": "The file type is not accepted.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5642,9 +5564,9 @@
           "422": {
             "description": "The request is invalid. `photo_limit` applies beyond 70 photos.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5652,9 +5574,9 @@
           "429": {
             "description": "Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -5670,9 +5592,9 @@
           "503": {
             "description": "The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5772,9 +5694,9 @@
           "402": {
             "description": "Credits are not enough to confirm the quote.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5782,9 +5704,9 @@
           "403": {
             "description": "The service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5792,9 +5714,9 @@
           "404": {
             "description": "The resource does not exist or belongs to another account. `image_not_found` also applies to failed images.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5802,9 +5724,9 @@
           "409": {
             "description": "The request was confirmed, or is confirmed with a different quote. The quote expired, was already used, is unknown, or the price changed. The model is not available. The image is not generated yet.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5812,9 +5734,9 @@
           "410": {
             "description": "The resource has expired.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5822,9 +5744,9 @@
           "413": {
             "description": "The file exceeds 20 MiB or 40 million pixels.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5832,9 +5754,9 @@
           "415": {
             "description": "The file type is not accepted.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5842,9 +5764,9 @@
           "422": {
             "description": "The request is invalid. `photo_limit` applies beyond 70 photos.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5852,9 +5774,9 @@
           "429": {
             "description": "Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -5870,9 +5792,9 @@
           "503": {
             "description": "The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5985,9 +5907,9 @@
           "402": {
             "description": "Credits are not enough to confirm the quote.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -5995,9 +5917,9 @@
           "403": {
             "description": "The service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6005,9 +5927,9 @@
           "404": {
             "description": "The resource does not exist or belongs to another account. `image_not_found` also applies to failed images.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6015,9 +5937,9 @@
           "409": {
             "description": "The request was confirmed, or is confirmed with a different quote. The quote expired, was already used, is unknown, or the price changed. The model is not available. The image is not generated yet.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6025,9 +5947,9 @@
           "410": {
             "description": "The resource has expired.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6035,9 +5957,9 @@
           "413": {
             "description": "The file exceeds 20 MiB or 40 million pixels.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6045,9 +5967,9 @@
           "415": {
             "description": "The file type is not accepted.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6055,9 +5977,9 @@
           "422": {
             "description": "The request is invalid. `photo_limit` applies beyond 70 photos.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6065,9 +5987,9 @@
           "429": {
             "description": "Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -6083,9 +6005,9 @@
           "503": {
             "description": "The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6256,9 +6178,9 @@
           "402": {
             "description": "Credits are not enough to confirm the quote.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6266,9 +6188,9 @@
           "403": {
             "description": "The service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6276,9 +6198,9 @@
           "404": {
             "description": "The resource does not exist or belongs to another account. `image_not_found` also applies to failed images.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6286,9 +6208,9 @@
           "409": {
             "description": "The request was confirmed, or is confirmed with a different quote. The quote expired, was already used, is unknown, or the price changed. The model is not available. The image is not generated yet.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6296,9 +6218,9 @@
           "410": {
             "description": "The resource has expired.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6306,9 +6228,9 @@
           "413": {
             "description": "The file exceeds 20 MiB or 40 million pixels.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6316,9 +6238,9 @@
           "415": {
             "description": "The file type is not accepted.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6326,9 +6248,9 @@
           "422": {
             "description": "The request is invalid. `photo_limit` applies beyond 70 photos.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6336,9 +6258,9 @@
           "429": {
             "description": "Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -6354,9 +6276,9 @@
           "503": {
             "description": "The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6497,9 +6419,9 @@
           "402": {
             "description": "Credits are not enough to confirm the quote.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6507,9 +6429,9 @@
           "403": {
             "description": "The service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6517,9 +6439,9 @@
           "404": {
             "description": "The resource does not exist or belongs to another account. `image_not_found` also applies to failed images.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6527,9 +6449,9 @@
           "409": {
             "description": "The request was confirmed, or is confirmed with a different quote. The quote expired, was already used, is unknown, or the price changed. The model is not available. The image is not generated yet.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6537,9 +6459,9 @@
           "410": {
             "description": "The resource has expired.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6547,9 +6469,9 @@
           "413": {
             "description": "The file exceeds 20 MiB or 40 million pixels.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6557,9 +6479,9 @@
           "415": {
             "description": "The file type is not accepted.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6567,9 +6489,9 @@
           "422": {
             "description": "The request is invalid. `photo_limit` applies beyond 70 photos.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6577,9 +6499,9 @@
           "429": {
             "description": "Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -6595,9 +6517,9 @@
           "503": {
             "description": "The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6847,9 +6769,9 @@
           "402": {
             "description": "Credits are not enough to confirm the quote.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6857,9 +6779,9 @@
           "403": {
             "description": "The service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6867,9 +6789,9 @@
           "404": {
             "description": "The resource does not exist or belongs to another account. `image_not_found` also applies to failed images.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6877,9 +6799,9 @@
           "409": {
             "description": "The request was confirmed, or is confirmed with a different quote. The quote expired, was already used, is unknown, or the price changed. The model is not available. The image is not generated yet.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6887,9 +6809,9 @@
           "410": {
             "description": "The resource has expired.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6897,9 +6819,9 @@
           "413": {
             "description": "The file exceeds 20 MiB or 40 million pixels.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6907,9 +6829,9 @@
           "415": {
             "description": "The file type is not accepted.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6917,9 +6839,9 @@
           "422": {
             "description": "The request is invalid. `photo_limit` applies beyond 70 photos.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -6927,9 +6849,9 @@
           "429": {
             "description": "Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -6945,9 +6867,9 @@
           "503": {
             "description": "The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7025,9 +6947,9 @@
           "402": {
             "description": "Credits are not enough to confirm the quote.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7035,9 +6957,9 @@
           "403": {
             "description": "The service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7045,9 +6967,9 @@
           "404": {
             "description": "The resource does not exist or belongs to another account. `image_not_found` also applies to failed images.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7055,9 +6977,9 @@
           "409": {
             "description": "The request was confirmed, or is confirmed with a different quote. The quote expired, was already used, is unknown, or the price changed. The model is not available. The image is not generated yet.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7065,9 +6987,9 @@
           "410": {
             "description": "The resource has expired.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7075,9 +6997,9 @@
           "413": {
             "description": "The file exceeds 20 MiB or 40 million pixels.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7085,9 +7007,9 @@
           "415": {
             "description": "The file type is not accepted.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7095,9 +7017,9 @@
           "422": {
             "description": "The request is invalid. `photo_limit` applies beyond 70 photos.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7105,9 +7027,9 @@
           "429": {
             "description": "Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -7123,9 +7045,9 @@
           "503": {
             "description": "The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PhotoError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7277,9 +7199,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7287,9 +7209,9 @@
           "402": {
             "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7297,9 +7219,9 @@
           "403": {
             "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7307,9 +7229,9 @@
           "503": {
             "description": "`service_unavailable`: The price list is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7522,9 +7444,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7532,9 +7454,9 @@
           "402": {
             "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7542,9 +7464,9 @@
           "403": {
             "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7552,26 +7474,19 @@
           "404": {
             "description": "`offer_not_found`: The offer has no quotations.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
           },
           "422": {
-            "description": "`validation_error`: The body fails validation: `detail` is a list of `{loc, msg, type}` objects. `combination_not_available`, `tyres_not_available`, `replacement_category_required`, `replacement_category_not_available`, `tyre_sets_without_tyres`, `replacement_category_without_replacement_car`, `down_payment_too_high`: The request is refused: `detail` is an object `{code, message, available}`. `available` lists the valid combinations or categories when relevant.",
+            "description": "`validation_error`: The body fails validation: `errors` lists the invalid fields. `combination_not_available`, `tyres_not_available`, `replacement_category_required`, `replacement_category_not_available`, `tyre_sets_without_tyres`, `replacement_category_without_replacement_car`, `down_payment_too_high`: The request is refused. `detail` describes the case, and `available` lists the valid combinations or categories when relevant.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7579,9 +7494,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -7867,9 +7782,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7877,9 +7792,9 @@
           "402": {
             "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7887,9 +7802,9 @@
           "403": {
             "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7897,9 +7812,9 @@
           "404": {
             "description": "`not_found`, `offer_not_found`: The endpoint is not enabled (`not_found`), or the offer does not exist or is not active (`offer_not_found`).",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -7907,9 +7822,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -8002,9 +7917,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8012,9 +7927,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8022,9 +7937,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8032,9 +7947,9 @@
           "404": {
             "description": "`not_found`: The endpoint is not enabled.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8042,9 +7957,9 @@
           "409": {
             "description": "`request_in_progress`: A request for this VIN is already in progress.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8052,16 +7967,9 @@
           "422": {
             "description": "`invalid_body`, `invalid_vin`, `invalid_brand`, `brand_not_supported`: The body is malformed, the VIN or brand is invalid, or the brand is not covered.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8069,9 +7977,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -8087,9 +7995,9 @@
           "503": {
             "description": "`service_unavailable`: The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8380,9 +8288,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8390,9 +8298,9 @@
           "402": {
             "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8400,9 +8308,9 @@
           "403": {
             "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8410,9 +8318,9 @@
           "404": {
             "description": "`request_not_found`: The id is unknown, belongs to another account, or has expired.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8681,9 +8589,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8691,9 +8599,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8701,9 +8609,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8711,9 +8619,9 @@
           "404": {
             "description": "`version_not_found`: The trim code is not in the catalog.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8721,16 +8629,9 @@
           "422": {
             "description": "`invalid_version_code`, `invalid_year`, `invalid_mileage`, `validation_error`: `code`, `year` or `km` is invalid or missing, or `catalog` is not a supported value (`validation_error`).",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8738,9 +8639,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -8756,9 +8657,9 @@
           "503": {
             "description": "`service_unavailable`: The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8940,9 +8841,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8950,9 +8851,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8960,9 +8861,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8970,9 +8871,9 @@
           "404": {
             "description": "`no_data`: No valuation is available for this vehicle.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -8980,26 +8881,19 @@
           "409": {
             "description": "`version_ambiguous`, `catalog_mismatch`, `catalog_not_supported`: The code does not resolve to a single trim, or it does not belong to the requested catalog, or the catalog has no valuation.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
           },
           "422": {
-            "description": "`invalid_version_code`, `validation_error`: The code is invalid (`invalid_version_code`), or the body fails validation (`validation_error`): `detail` is then a list of `{loc, msg, type}` objects.",
+            "description": "`invalid_version_code`, `validation_error`: The code is invalid (`invalid_version_code`), or the body fails validation (`validation_error`): `errors` then lists the invalid fields.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9007,9 +8901,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -9025,9 +8919,9 @@
           "503": {
             "description": "`service_unavailable`: The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9136,9 +9030,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9146,9 +9040,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9156,9 +9050,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9166,9 +9060,9 @@
           "404": {
             "description": "`no_data`: No history for this VIN.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9176,9 +9070,9 @@
           "409": {
             "description": "`request_in_progress`, `request_superseded`: A request for this VIN is already in progress, or it was superseded by another.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9186,16 +9080,9 @@
           "422": {
             "description": "`invalid_body`, `invalid_vin`, `vin_not_accepted`: The body is not a JSON object, the VIN format is invalid, or the VIN is not accepted for a report.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9203,9 +9090,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -9221,9 +9108,9 @@
           "502": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9231,9 +9118,9 @@
           "503": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9382,9 +9269,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9392,9 +9279,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9402,9 +9289,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9412,9 +9299,9 @@
           "404": {
             "description": "`no_data`: No records for this VIN.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9422,9 +9309,9 @@
           "409": {
             "description": "`request_in_progress`, `request_conflict`: A request for this VIN is already in progress, or it changed while processing.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9432,16 +9319,9 @@
           "422": {
             "description": "`invalid_vin`, `invalid_brand`, `brand_not_supported`: VIN format invalid, `brand` missing or invalid, or the brand is not supported.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9449,9 +9329,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -9467,9 +9347,9 @@
           "502": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9477,9 +9357,9 @@
           "503": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9487,9 +9367,9 @@
           "504": {
             "description": "`timeout`: The data source did not answer in time.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9578,9 +9458,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9588,9 +9468,9 @@
           "402": {
             "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9598,9 +9478,9 @@
           "403": {
             "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9608,9 +9488,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -9626,9 +9506,9 @@
           "503": {
             "description": "`service_unavailable`: The list is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9713,9 +9593,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9723,9 +9603,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9733,9 +9613,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, or the service is not enabled for the account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9743,9 +9623,9 @@
           "404": {
             "description": "`not_found`: The endpoint is not enabled.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9753,9 +9633,9 @@
           "409": {
             "description": "`request_in_progress`: A request for this VIN is already in progress.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9763,16 +9643,9 @@
           "422": {
             "description": "`invalid_body`, `invalid_vin`, `invalid_brand`, `brand_not_supported`: The body is malformed, the VIN or brand is invalid, or the brand is not covered.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9780,9 +9653,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -9798,9 +9671,9 @@
           "503": {
             "description": "`service_unavailable`: The service is temporarily unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9938,9 +9811,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9948,9 +9821,9 @@
           "402": {
             "description": "`subscription_inactive`: The subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9958,9 +9831,9 @@
           "403": {
             "description": "`plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`: The plan or product does not include the API, the account is not an active dealership, or it is a demo account.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9968,9 +9841,9 @@
           "404": {
             "description": "`request_not_found`: The id is unknown, belongs to another account, or has expired.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -9978,9 +9851,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -10201,9 +10074,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10211,9 +10084,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10221,9 +10094,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, the service is not enabled for the account, or the request cannot be completed for this key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10231,9 +10104,9 @@
           "404": {
             "description": "`vehicle_not_found`: No vehicle found for this plate.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10241,16 +10114,9 @@
           "422": {
             "description": "`invalid_plate`, `validation_error`, `catalog_unresolved`, `two_wheeler_not_supported`: Plate format invalid, `catalog` invalid (`validation_error`), the vehicle family cannot be determined, or the plate belongs to a two-wheeler and `catalog` is `auto`.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10258,9 +10124,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -10276,9 +10142,9 @@
           "502": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10286,9 +10152,9 @@
           "503": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10509,9 +10375,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10519,9 +10385,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10529,9 +10395,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, the service is not enabled for the account, or the request cannot be completed for this key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10539,9 +10405,9 @@
           "404": {
             "description": "`vehicle_not_found`: No vehicle found for this VIN.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10549,16 +10415,9 @@
           "422": {
             "description": "`invalid_vin`, `validation_error`, `catalog_unresolved`, `two_wheeler_not_supported`: VIN format invalid, `catalog` invalid (`validation_error`), the vehicle family cannot be determined, or the vehicle is a two-wheeler and `catalog` is `auto`.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10566,9 +10425,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -10584,9 +10443,9 @@
           "502": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10594,9 +10453,9 @@
           "503": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10695,9 +10554,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10705,9 +10564,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10715,9 +10574,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, the service is not enabled for the account, or the request cannot be completed for this key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10725,9 +10584,9 @@
           "404": {
             "description": "`no_data`: No transfer data for this plate.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10735,16 +10594,9 @@
           "422": {
             "description": "`invalid_plate`: Plate format invalid.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10752,9 +10604,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -10770,9 +10622,9 @@
           "502": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10780,9 +10632,9 @@
           "503": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10871,9 +10723,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10881,9 +10733,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10891,9 +10743,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, the service is not enabled for the account, or the request cannot be completed for this key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10901,9 +10753,9 @@
           "404": {
             "description": "`no_data`: No inspection data for this plate: all three fields are empty, or the mileage is `0`.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10911,16 +10763,9 @@
           "422": {
             "description": "`invalid_plate`: Plate format invalid.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10928,9 +10773,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -10946,9 +10791,9 @@
           "502": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -10956,9 +10801,9 @@
           "503": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -11085,9 +10930,9 @@
           "401": {
             "description": "`missing_api_key`, `invalid_api_key`, `expired_api_key`: Missing, invalid or expired key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -11095,9 +10940,9 @@
           "402": {
             "description": "`insufficient_credit`, `subscription_inactive`: Insufficient credits, or the subscription is not active.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -11105,9 +10950,9 @@
           "403": {
             "description": "`read_only_key`, `plan_not_allowed`, `product_not_included`, `account_inactive`, `demo_account`, `service_not_enabled`, `request_refused`: Read-only key, a plan or product without the API, an account that is not an active dealership, a demo account, the service is not enabled for the account, or the request cannot be completed for this key.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -11115,9 +10960,9 @@
           "404": {
             "description": "`no_data`: The registry has no data for this plate.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -11125,16 +10970,9 @@
           "422": {
             "description": "`invalid_body`, `invalid_plate`, `invalid_tax_code`: The body is not a JSON object, the plate or `tax_code` is invalid. The body is limited to 4096 bytes.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "oneOf": [
-                    {
-                      "$ref": "#/components/schemas/PlainError"
-                    },
-                    {
-                      "$ref": "#/components/schemas/ValidationError"
-                    }
-                  ]
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -11142,9 +10980,9 @@
           "429": {
             "description": "`rate_limited`: Rate limit exceeded. `Retry-After` gives the wait in seconds.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             },
@@ -11160,9 +10998,9 @@
           "502": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -11170,9 +11008,9 @@
           "503": {
             "description": "`service_unavailable`: The data source is unavailable.",
             "content": {
-              "application/json": {
+              "application/problem+json": {
                 "schema": {
-                  "$ref": "#/components/schemas/PlainError"
+                  "$ref": "#/components/schemas/ProblemDetails"
                 }
               }
             }
@@ -11400,12 +11238,13 @@
     "schemas": {
       "ProblemDetails": {
         "type": "object",
-        "description": "RFC 7807 error returned by the inventory, content and catalog endpoints. Content type `application/problem+json`.",
+        "description": "Error returned by every endpoint (RFC 7807). Content type `application/problem+json`.",
         "required": [
           "type",
           "title",
           "status",
-          "code"
+          "code",
+          "detail"
         ],
         "properties": {
           "type": {
@@ -11434,46 +11273,6 @@
               "vehicle_not_found",
               "offer_not_found",
               "content_not_found",
-              "validation_error",
-              "rate_limited",
-              "service_unavailable",
-              "internal_error"
-            ],
-            "description": "Stable error code. Branch on it."
-          },
-          "detail": {
-            "type": "string",
-            "description": "Description of this occurrence."
-          },
-          "request_id": {
-            "type": "string",
-            "description": "Identifier of the request. The same value is in the `X-Request-ID` response header."
-          },
-          "errors": {
-            "type": "array",
-            "description": "Validation errors, present with `validation_error`.",
-            "items": {
-              "$ref": "#/components/schemas/ValidationErrorItem"
-            }
-          }
-        }
-      },
-      "PlainError": {
-        "type": "object",
-        "description": "Error returned by all other endpoints. Content type `application/json`.",
-        "required": [
-          "code",
-          "detail"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "enum": [
-              "missing_api_key",
-              "invalid_api_key",
-              "expired_api_key",
-              "vehicle_not_found",
-              "offer_not_found",
               "validation_error",
               "rate_limited",
               "service_unavailable",
@@ -11556,52 +11355,23 @@
             "description": "Stable error code. Branch on it."
           },
           "detail": {
-            "oneOf": [
-              {
-                "type": "string"
-              },
-              {
-                "$ref": "#/components/schemas/CodedMessage"
-              }
-            ],
-            "description": "Description in English of this occurrence: a string, or an object with `code` and `message` for refused rental quotes."
-          }
-        }
-      },
-      "RoutingError": {
-        "type": "object",
-        "description": "Error returned when the `service` segment of an inventory path is not supported. It has no `code`.",
-        "required": [
-          "detail"
-        ],
-        "properties": {
-          "detail": {
             "type": "string",
-            "enum": [
-              "Not Found"
-            ],
-            "description": "Always `Not Found`."
-          }
-        }
-      },
-      "CodedMessage": {
-        "type": "object",
-        "required": [
-          "code",
-          "message"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "The same value as the `code` at the top level."
+            "description": "Description in English of this occurrence."
           },
-          "message": {
+          "request_id": {
             "type": "string",
-            "description": "Description in English."
+            "description": "Identifier of the request. The same value is in the `X-Request-ID` response header. Present on inventory, content and catalog errors."
+          },
+          "errors": {
+            "type": "array",
+            "description": "Validation errors, present with `validation_error`.",
+            "items": {
+              "$ref": "#/components/schemas/ValidationErrorItem"
+            }
           },
           "available": {
             "type": "array",
-            "description": "Valid values, when relevant: term and yearly mileage combinations (objects) or replacement car categories (strings).",
+            "description": "Valid values, present when a rental quote is refused: term and yearly mileage combinations (objects) or replacement car categories (strings).",
             "items": {
               "oneOf": [
                 {
@@ -11617,6 +11387,11 @@
       },
       "ValidationErrorItem": {
         "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
         "properties": {
           "loc": {
             "type": "array",
@@ -11636,60 +11411,6 @@
           },
           "type": {
             "type": "string"
-          }
-        }
-      },
-      "ValidationError": {
-        "type": "object",
-        "description": "Validation error of a typed parameter or of a request body.",
-        "required": [
-          "code",
-          "detail"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "enum": [
-              "validation_error"
-            ],
-            "description": "Stable error code."
-          },
-          "detail": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/ValidationErrorItem"
-            }
-          }
-        }
-      },
-      "PhotoError": {
-        "type": "object",
-        "description": "Error returned by the photo endpoints.",
-        "required": [
-          "code",
-          "detail"
-        ],
-        "properties": {
-          "code": {
-            "type": "string",
-            "description": "Stable error code. Branch on it."
-          },
-          "detail": {
-            "type": "object",
-            "required": [
-              "code",
-              "message"
-            ],
-            "properties": {
-              "code": {
-                "type": "string",
-                "description": "The same value as the `code` at the top level."
-              },
-              "message": {
-                "type": "string",
-                "description": "Description in English."
-              }
-            }
           }
         }
       },
