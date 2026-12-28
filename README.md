@@ -82,7 +82,7 @@ Some endpoints answer `202` with an `id` and a `result_url`, and complete in the
 
 ## Errors
 
-Inventory, content and catalog endpoints return `application/problem+json`:
+Every endpoint returns errors as `application/problem+json`:
 
 ```json
 {
@@ -95,16 +95,7 @@ Inventory, content and catalog endpoints return `application/problem+json`:
 }
 ```
 
-All other endpoints return `application/json` with `code` first and `detail`:
-
-```json
-{
-  "code": "invalid_vin",
-  "detail": "Invalid VIN format."
-}
-```
-
-Branch on `code`. It is stable; the `detail` text is for people. `detail` is a string in most responses, a list of `{loc, msg, type}` objects for `validation_error`, and an object `{code, message}` for the photo endpoints and for refused rental quotes. A response produced before the request reaches the API can have no JSON body: read the status first. Every code is listed in [Errors](https://developers.dealermax.app/errors).
+Branch on `code`. It is stable; `detail` is always a string and is for people. A `validation_error` adds `errors`, a list of `{loc, msg, type}` objects, and a refused rental quote adds `available`. `request_id` is present on inventory, content and catalog errors. A response produced before the request reaches the API can have no JSON body: read the status first. Every code is listed in [Errors](https://developers.dealermax.app/errors).
 
 ## Rate limits
 
