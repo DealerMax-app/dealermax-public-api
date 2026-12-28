@@ -95,7 +95,16 @@ Inventory, content and catalog endpoints return `application/problem+json`:
 }
 ```
 
-All other endpoints return `{"detail": "..."}`. Branch on the HTTP status code, and on `code` where present. See [Errors](https://developers.dealermax.app/errors).
+All other endpoints return `application/json` with `code` first and `detail`:
+
+```json
+{
+  "code": "invalid_vin",
+  "detail": "Invalid VIN format."
+}
+```
+
+Branch on `code`. It is stable; the `detail` text is for people. `detail` is a string in most responses, a list of `{loc, msg, type}` objects for `validation_error`, and an object `{code, message}` for the photo endpoints and for refused rental quotes. A response produced before the request reaches the API can have no JSON body: read the status first. Every code is listed in [Errors](https://developers.dealermax.app/errors).
 
 ## Rate limits
 
