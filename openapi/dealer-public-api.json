@@ -40,7 +40,7 @@
     },
     {
       "name": "Company lookup",
-      "description": "Read company registration data from the Italian business register by VAT number."
+      "description": "Read company registration data from the Italian business register by VAT number (Partita IVA)."
     },
     {
       "name": "Content",
@@ -48,7 +48,7 @@
     },
     {
       "name": "Documents",
-      "description": "Extract vehicle data from a registration document photo or PDF with an asynchronous request."
+      "description": "Extract vehicle data from a photo or PDF of an Italian vehicle registration document with an asynchronous request."
     },
     {
       "name": "Factory equipment",
@@ -68,7 +68,7 @@
     },
     {
       "name": "Rental",
-      "description": "Calculate long-term rental fees for an offer and retrieve the full offer sheet, using the dealership's configuration."
+      "description": "Calculate long-term rental fees (noleggio a lungo termine) for an offer and read the full offer sheet, using the dealership's configuration."
     },
     {
       "name": "Service schedule",
@@ -76,7 +76,7 @@
     },
     {
       "name": "Valuation and market quotes",
-      "description": "Price a vehicle from the catalog with a market quote based on comparable listings, or with a book valuation."
+      "description": "Price a vehicle of the Italian catalog with a market quote based on comparable listings, or with a book valuation."
     },
     {
       "name": "Vehicle history",
@@ -84,7 +84,7 @@
     },
     {
       "name": "Vehicle lookups",
-      "description": "Look up a vehicle by plate or VIN, and read ownership transfers, inspection dates and lien records."
+      "description": "Look up a vehicle by Italian licence plate (targa) or VIN, and read ownership transfers, inspection dates and lien records."
     },
     {
       "name": "Webhooks",
@@ -1935,12 +1935,6 @@
                     "company",
                     "charged_credits"
                   ]
-                },
-                "example": {
-                  "found": false,
-                  "vat_number": "76543210983",
-                  "company": null,
-                  "charged_credits": 100
                 }
               }
             }
@@ -3379,26 +3373,6 @@
                       }
                     }
                   ]
-                },
-                "example": {
-                  "id": "8d0a5b0e-3f7c-4c55-a6e2-5a2f4d9b7c11",
-                  "status": "ready",
-                  "data": {
-                    "plate": "AB123CD",
-                    "vin": "WEXMP00000A000001",
-                    "first_registration_year": 2021,
-                    "first_registration_month": 3,
-                    "seats": 5,
-                    "kerb_weight_kg": 1180,
-                    "gross_weight_kg": 1640,
-                    "payload_kg": 460,
-                    "power_kw": 74,
-                    "n1_category": false,
-                    "pages_missing": false
-                  },
-                  "charged_credits": 20,
-                  "expires_at": "2026-12-31T09:30:00Z",
-                  "error": null
                 }
               }
             }
@@ -3727,59 +3701,6 @@
                       }
                     }
                   ]
-                },
-                "example": {
-                  "id": null,
-                  "status": "ready",
-                  "data": {
-                    "vin": "WEXMP00000A000002",
-                    "source": "technical_database",
-                    "catalog": "auto",
-                    "version_code": "EXM0001A",
-                    "versions": [
-                      {
-                        "version_code": "EXM0001A",
-                        "description": "Nova 1.2 Business 100cv"
-                      }
-                    ],
-                    "equipment": {
-                      "standard": [
-                        {
-                          "code": "S014",
-                          "description": "Cruise control"
-                        }
-                      ],
-                      "options": [
-                        {
-                          "code": "O231",
-                          "description": "Panoramic roof",
-                          "fitted": true
-                        },
-                        {
-                          "code": "O305",
-                          "description": "Heated seats",
-                          "fitted": false
-                        }
-                      ],
-                      "packages": [
-                        {
-                          "code": "P12",
-                          "description": "Winter pack",
-                          "fitted": true
-                        }
-                      ],
-                      "extras": [
-                        {
-                          "code": "X7",
-                          "description": "Metallic paint"
-                        }
-                      ]
-                    },
-                    "fetched_at": "2026-12-28T09:14:02Z"
-                  },
-                  "charged_credits": 20,
-                  "expires_at": null,
-                  "error": null
                 }
               }
             }
@@ -4305,54 +4226,6 @@
                       }
                     }
                   ]
-                },
-                "example": {
-                  "id": "c42cdd83-6339-4fc7-bc39-4c3098c02176",
-                  "status": "ready",
-                  "data": {
-                    "vin": "ZEXMP00000B000003",
-                    "source": "factory_sheet",
-                    "catalog": "auto",
-                    "version_code": "EXM0310A",
-                    "versions": [],
-                    "equipment": {
-                      "standard": [
-                        {
-                          "code": "S002",
-                          "description": "Radio"
-                        }
-                      ],
-                      "options": [
-                        {
-                          "code": "O118",
-                          "description": "Navigation system",
-                          "fitted": true
-                        }
-                      ],
-                      "packages": [
-                        {
-                          "code": "P03",
-                          "description": "Comfort pack",
-                          "fitted": false
-                        }
-                      ],
-                      "extras": [
-                        {
-                          "code": "",
-                          "description": "Leather sport seats"
-                        }
-                      ],
-                      "factory": {
-                        "production_date": "2019-05",
-                        "color": "Pearl white",
-                        "tyres": "225/45 R17"
-                      }
-                    },
-                    "fetched_at": "2026-12-28T09:41:55Z"
-                  },
-                  "charged_credits": 20,
-                  "expires_at": "2026-12-31T09:41:55Z",
-                  "error": null
                 }
               }
             }
@@ -6161,16 +6034,6 @@
                     "total_credits",
                     "expires_at"
                   ]
-                },
-                "example": {
-                  "quote_id": "0b5423f6-c265-4e96-97df-8cb702855797",
-                  "model": "g3pro",
-                  "model_name": "Azure-G3PRO",
-                  "photos": 2,
-                  "images": 4,
-                  "unit_credits": 10,
-                  "total_credits": 40,
-                  "expires_at": "2026-12-28T09:40:00Z"
                 }
               }
             }
@@ -6403,7 +6266,6 @@
                   "id": "a305f249-1b6e-4d0c-8f1e-3d6c2b9e5a10",
                   "status": "pending",
                   "result_url": "https://api.dealermax.app/dealer/v1/photo/requests/a305f249-1b6e-4d0c-8f1e-3d6c2b9e5a10",
-                  "charged_credits": 40,
                   "images": [
                     {
                       "id": "501e418c-3a72-4c1b-8e0d-6b7c9d2f1a55",
@@ -6730,37 +6592,6 @@
                     "charged_credits",
                     "photos",
                     "images"
-                  ]
-                },
-                "example": {
-                  "id": "a305f249-1b6e-4d0c-8f1e-3d6c2b9e5a10",
-                  "status": "ready",
-                  "category": "auto",
-                  "created_at": "2026-12-28T09:30:00Z",
-                  "expires_at": "2027-01-27T09:35:00Z",
-                  "charged_credits": 40,
-                  "photos": [
-                    {
-                      "id": "c9acd5ef-7d2a-4a59-9b4f-0e1c7a2b6d44",
-                      "width": 4032,
-                      "height": 3024
-                    }
-                  ],
-                  "images": [
-                    {
-                      "id": "501e418c-3a72-4c1b-8e0d-6b7c9d2f1a55",
-                      "photo_id": "c9acd5ef-7d2a-4a59-9b4f-0e1c7a2b6d44",
-                      "format": "16:9",
-                      "status": "ready",
-                      "generated": true,
-                      "error": null,
-                      "charged_credits": 10,
-                      "width": 1920,
-                      "height": 1080,
-                      "mime_type": "image/png",
-                      "size_bytes": 1904412,
-                      "download_url": "https://api.dealermax.app/dealer/v1/photo/requests/a305f249-1b6e-4d0c-8f1e-3d6c2b9e5a10/images/501e418c-3a72-4c1b-8e0d-6b7c9d2f1a55"
-                    }
                   ]
                 }
               }
@@ -7167,30 +6998,6 @@
                   "required": [
                     "unit",
                     "services"
-                  ]
-                },
-                "example": {
-                  "unit": "credits",
-                  "services": [
-                    {
-                      "name": "Plate lookup",
-                      "description": "Vehicle data from the licence plate.",
-                      "credits": 10,
-                      "unit": "per plate",
-                      "usable": true,
-                      "api": {
-                        "method": "GET",
-                        "path": "/dealer/v1/lookup/plate/{plate}"
-                      }
-                    },
-                    {
-                      "name": "Dossier export",
-                      "description": null,
-                      "credits": null,
-                      "unit": null,
-                      "usable": false,
-                      "api": null
-                    }
                   ]
                 }
               }
@@ -8349,52 +8156,6 @@
                       }
                     }
                   ]
-                },
-                "example": {
-                  "id": "9c8600a7-ffb8-4653-a644-69c0fd3d696a",
-                  "status": "ready",
-                  "data": {
-                    "vin": "WEXMP00000A000001",
-                    "brand": "Example Motors",
-                    "fetched_at": "2026-12-28T09:14:02Z",
-                    "summary": {
-                      "group_count": 1,
-                      "task_count": 2
-                    },
-                    "groups": [
-                      {
-                        "ordinal": 0,
-                        "title": "Tagliando",
-                        "interval_km": 30000,
-                        "interval_months": 24,
-                        "interval_miles": null,
-                        "interval_text": "Ogni 30.000 km o 24 mesi",
-                        "interval_note": null,
-                        "condition": null,
-                        "time_hours": 1.5,
-                        "task_count": 2,
-                        "tasks": [
-                          {
-                            "ordinal": 0,
-                            "title": "Olio motore",
-                            "action": "Sostituire",
-                            "component": null,
-                            "condition": null
-                          },
-                          {
-                            "ordinal": 1,
-                            "title": "Filtro olio",
-                            "action": "Sostituire",
-                            "component": null,
-                            "condition": null
-                          }
-                        ]
-                      }
-                    ]
-                  },
-                  "charged_credits": 20,
-                  "expires_at": "2026-12-31T09:14:02Z",
-                  "error": null
                 }
               }
             }
@@ -8659,43 +8420,6 @@
                     "billed",
                     "charged_credits"
                   ]
-                },
-                "example": {
-                  "status": "ok",
-                  "fast_sale_price": 15200,
-                  "recommended_price": 16400,
-                  "max_profit_price": 17500,
-                  "confidence": "alta",
-                  "search_vehicle": {
-                    "make": "Example Motors",
-                    "model": "Nova",
-                    "registration_year": 2021,
-                    "mileage_km": 42000,
-                    "power_kw": 74,
-                    "fuel_values": [
-                      "Benzina"
-                    ],
-                    "transmission_values": [
-                      "Manuale"
-                    ]
-                  },
-                  "billed": true,
-                  "charged_credits": 100.0,
-                  "sample_size": 27,
-                  "geo_level": "region",
-                  "time_on_market": {
-                    "status": "ok",
-                    "level": "model",
-                    "segment_label": "Nova 1.2, 2020-2022",
-                    "vehicles": 41,
-                    "exits": 33,
-                    "share_gone_14d": 0.21,
-                    "share_gone_28d": 0.46,
-                    "median_days": 35,
-                    "as_of": "2026-12-27",
-                    "reliability": "solida",
-                    "disclaimer": "Misura quanto restano pubblicati gli annunci, non le vendite."
-                  }
                 }
               }
             }
@@ -8935,19 +8659,6 @@
                     "yellow_price_at_km",
                     "charged_credits"
                   ]
-                },
-                "example": {
-                  "catalog": "auto",
-                  "code": "EXM0001A",
-                  "year": 2021,
-                  "month": 3,
-                  "km": 42000,
-                  "currency": "EUR",
-                  "blue_price": 12000.0,
-                  "blue_price_at_km": 12500.0,
-                  "yellow_price": 15000.0,
-                  "yellow_price_at_km": 15500.0,
-                  "charged_credits": 100.0
                 }
               }
             }
@@ -9130,13 +8841,6 @@
                     "cached",
                     "charged_credits"
                   ]
-                },
-                "example": {
-                  "vin": "WEXMP00000A000001",
-                  "report_url": "https://reports.example.com/vhr/9c1f2a",
-                  "generated_at": "2026-12-28T09:30:00.123456+00:00",
-                  "cached": false,
-                  "charged_credits": 100
                 }
               }
             }
@@ -9354,28 +9058,6 @@
                     "cached",
                     "charged_credits"
                   ]
-                },
-                "example": {
-                  "vin": "WEXMP00000A000001",
-                  "brand": "Example Motors",
-                  "coverage_level": "full",
-                  "events": [
-                    {
-                      "date": "2023-04-12",
-                      "km": 14800,
-                      "kind": "service",
-                      "description": "Tagliando presso la rete ufficiale"
-                    },
-                    {
-                      "date": "2021-03-15",
-                      "km": null,
-                      "kind": "delivery",
-                      "description": "Ispezione di consegna"
-                    }
-                  ],
-                  "fetched_at": "2026-12-28T09:30:00+00:00",
-                  "cached": false,
-                  "charged_credits": 100
                 }
               }
             }
@@ -9895,29 +9577,6 @@
                       }
                     }
                   ]
-                },
-                "example": {
-                  "id": "6f1f3b1e-7f6e-4f0a-9f64-0123456789ab",
-                  "status": "ready",
-                  "data": {
-                    "vin": "WEXMP00000A000004",
-                    "brand": "Example Motors",
-                    "coverage_level": "full",
-                    "events": [
-                      {
-                        "date": "2024-01-10",
-                        "km": 45000,
-                        "kind": "service",
-                        "description": "Tagliando presso la rete ufficiale"
-                      }
-                    ],
-                    "fetched_at": "2026-12-28T10:15:00Z",
-                    "cached": false,
-                    "charged_credits": 20
-                  },
-                  "charged_credits": 20,
-                  "expires_at": "2026-12-31T10:15:00Z",
-                  "error": null
                 }
               }
             }
