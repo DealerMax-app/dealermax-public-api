@@ -105,6 +105,8 @@ Limits are per key or per account, depending on the endpoint family, and are cou
 
 The specification is versioned in `info.version`. Changes to the API are listed in the [changelog](https://developers.dealermax.app/changelog), also available as an Atom feed.
 
+The December 2026 documentation update refreshes five section descriptions and omits credit amounts from response examples. The schemas still describe the cost fields. To retrieve current service prices, call [`GET /dealer/v1/pricing`](https://developers.dealermax.app/api/pricing) with an API key.
+
 ## MCP server
 
 A separate, keyless MCP server exposes public search tools to AI agents: [documentation](https://developers.dealermax.app/mcp), [source](https://github.com/DealerMax-app/dealermax-mcp). It does not use the API key of a dealership.
